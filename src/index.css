@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fuente You Blockhead */
+@font-face {
+  font-family: "You Blockhead";
+  src: url("/fonts/YouBlockhead.woff2") format("woff2"),
+       url("/fonts/YouBlockhead.woff") format("woff");
+  font-display: swap;
+}
+
+/* Fondo global: fijo, centrado y cubre toda la pantalla */
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-image: url("/clash-bg.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;     /* <-- aquí el truco */
+    font-family: "You Blockhead", sans-serif;
+    color: #fae16a;
+  }
+}
+
+/* Resto de tu CSS (modal, tema clash, etc.) */
+@layer base {
+  html { --daisyui-theme: clash; }
+}
+.modal-backdrop {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background-color: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+.modal-card {
+  background-color: #12538b;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+  width: 20rem;
+  max-width: 90%;
+  position: relative;
+  color: white;
+}
